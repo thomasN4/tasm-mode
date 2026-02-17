@@ -417,17 +417,26 @@
     (back-to-indentation)
     (delete-horizontal-space)))
 
+(defun tasm--label-line-p ()
+  "Return non-nil if the current line is a label definition."
+  (save-excursion
+    (beginning-of-line)
+    (looking-at (concat "^\\s-*" tasm-label-regexp "$"))))
+
 (defun tasm-newline-and-indent ()
-  "Auto-indent the new line."
+  "Auto-indent the new line.
+If the current line is a label, indent the new line to `tab-width'."
   (interactive)
-  (let ((indent
+  (let ((on-label (tasm--label-line-p))
+        (indent
          (save-excursion
            (back-to-indentation)
            (current-column)))
         (col (current-column)))
     (newline-and-indent)
-    (if (eql indent col)
-        (indent-line-to indent))))
+    (cond
+     (on-label (indent-line-to tab-width))
+     ((eql indent col) (indent-line-to indent)))))
 
 (defun tasm--current-line ()
   "Return the current line as a string."
