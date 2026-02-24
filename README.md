@@ -8,7 +8,7 @@ Based on [masm-mode](https://github.com/YiGeeker/masm-mode) by YiGeeker.
 
 - Syntax highlighting for x86 instructions, registers (16-bit and 32-bit), directives, types, labels, macros, structs, and numeric constants
 - Support for both MASM-compatible and TASM Ideal mode directives
-- Automatic indentation and label handling (typing `:` removes indentation to form a label)
+- Automatic indentation and label handling (typing `:` removes indentation when it forms a label)
 - Context-sensitive comment insertion with mark ring integration for jumping between code and comment gutter
 - Built-in compile, link, and build commands via `compilation-mode`
 - Imenu support for navigating labels, procedures, and macros
@@ -67,7 +67,7 @@ Or with `use-package`:
 | `C-c C-l` | `tasm-link`                 | Link the object file                 |
 | `C-c ;`   | `comment-region`            | Comment/uncomment the region         |
 | `;`       | `tasm-comment`              | Context-sensitive comment insertion   |
-| `:`       | `tasm-colon`                | Insert colon and format as label     |
+| `:`       | `tasm-colon`                | Insert colon; dedent if it forms a label |
 | `C-j`     | `tasm-newline-and-indent`   | Newline with auto-indentation        |
 | `RET`     | `tasm-newline-and-indent`   | Newline with auto-indentation        |
 
