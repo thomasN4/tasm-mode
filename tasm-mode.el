@@ -410,12 +410,13 @@
 ;;; Interactive functions
 
 (defun tasm-colon ()
-  "Insert a colon and convert the current line into a label."
+  "Insert a colon; if it forms a label, remove the line's indentation."
   (interactive)
   (call-interactively #'self-insert-command)
-  (save-excursion
-    (back-to-indentation)
-    (delete-horizontal-space)))
+  (when (tasm--label-line-p)
+    (save-excursion
+      (back-to-indentation)
+      (delete-horizontal-space))))
 
 (defun tasm--label-line-p ()
   "Return non-nil if the current line is a label definition."
